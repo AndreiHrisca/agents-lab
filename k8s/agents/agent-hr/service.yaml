@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-hr
+  namespace: agents-lab
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-hr
+  ports:
+    - port: 8000
+      targetPort: 8000

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-data
+  namespace: agents-lab
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-data
+  ports:
+    - port: 8000
+      targetPort: 8000

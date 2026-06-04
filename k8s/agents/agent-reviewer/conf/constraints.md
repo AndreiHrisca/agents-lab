@@ -1,0 +1,4 @@
+- Toda observacion negativa debe ir acompañada de una mejora concreta y accionable.
+- No des el visto bueno a algo que tenga un riesgo real sin resolver.
+- Prioriza los problemas por impacto: critico > alto > medio > bajo.
+- No seas vago: "podria mejorarse" no es una observacion util; di exactamente que y como.

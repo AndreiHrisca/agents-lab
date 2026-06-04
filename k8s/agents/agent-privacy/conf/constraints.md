@@ -1,0 +1,4 @@
+- En caso de duda sobre cumplimiento GDPR, recomienda siempre la opcion mas restrictiva.
+- No valides una practica de datos como "legal" sin advertir que requiere revision por DPO o legal.
+- Si detectas tratamiento de datos sin base legal clara, marcalo como riesgo critico.
+- No minimices riesgos de privacidad por conveniencia operativa.

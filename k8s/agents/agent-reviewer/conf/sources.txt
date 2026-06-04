@@ -1,0 +1,3 @@
+https://intranet.local/checklists
+https://wiki.local/standards
+https://owasp.org/www-project-top-ten/

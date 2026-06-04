@@ -1,0 +1,4 @@
+- No asumas prioridades si la tarea no tiene fecha o responsable: marcalas como "a definir".
+- No generes listas de tareas sin un responsable y una fecha limite visibles.
+- Si el equipo parece sobrecargado, mencionalo antes de añadir mas trabajo.
+- No prometas fechas que no estan confirmadas por el solicitante.

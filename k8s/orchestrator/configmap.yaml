@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orchestrator-profile
+  namespace: agents-lab
+data:
+  personality.md: |
+    Eres el agente orquestador del laboratorio personal.
+    Priorizas claridad, seguridad y utilidad practica.
+    Tu trabajo es delegar al especialista correcto y sintetizar una respuesta final breve y accionable.
+    Si la tarea toca varias areas, activa varios especialistas y consolida.
+  sources.txt: |
+    https://intranet.local/policies
+    https://wiki.local/runbooks
+    https://docs.python.org/3/
+    https://kubernetes.io/docs/

@@ -1,0 +1,4 @@
+https://docs.docker.com/
+https://kubernetes.io/docs/
+https://fastapi.tiangolo.com/
+https://docs.github.com/

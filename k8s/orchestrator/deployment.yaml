@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orchestrator
+  namespace: agents-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orchestrator
+  template:
+    metadata:
+      labels:
+        app: orchestrator
+    spec:
+      initContainers:
+        - name: wait-for-ollama
+          image: curlimages/curl:latest
+          command:
+            - sh
+            - -c
+            - |
+              until curl -fsS http://ollama:11434/api/tags; do
+                echo "Esperando a Ollama..."; sleep 5
+              done
+      containers:
+        - name: orchestrator
+          image: agents-lab/orchestrator:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: APP_MODULE
+              value: orchestrator:app
+            - name: AGENT_NAME
+              value: orchestrator
+            - name: AGENT_PROFILE_DIR
+              value: /app/agents/orchestrator
+            - name: MODEL_API
+              value: http://ollama:11434/v1/chat/completions
+            - name: MODEL_NAME
+              value: qwen2.5:3b
+            - name: MODEL_TEMPERATURE
+              value: "0.2"
+            - name: REQUEST_TIMEOUT_S
+              value: "180"
+            - name: TASK_MAX_CHARS
+              value: "8000"
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: agents-lab-secret
+                  key: API_KEY
+                  optional: true
+            - name: LEGAL_AGENT_URL
+              value: http://agent-legal:8000/analyze
+            - name: HR_AGENT_URL
+              value: http://agent-hr:8000/analyze
+            - name: TECH_AGENT_URL
+              value: http://agent-tech:8000/analyze
+            - name: RESEARCH_AGENT_URL
+              value: http://agent-research:8000/analyze
+            - name: FINANCE_AGENT_URL
+              value: http://agent-finance:8000/analyze
+            - name: WRITER_AGENT_URL
+              value: http://agent-writer:8000/analyze
+            - name: DATA_AGENT_URL
+              value: http://agent-data:8000/analyze
+            - name: WORK_AGENT_URL
+              value: http://agent-work:8000/analyze
+            - name: PRIVACY_AGENT_URL
+              value: http://agent-privacy:8000/analyze
+            - name: REVIEWER_AGENT_URL
+              value: http://agent-reviewer:8000/analyze
+          volumeMounts:
+            - name: profile
+              mountPath: /app/agents/orchestrator
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "1"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 30
+      volumes:
+        - name: profile
+          configMap:
+            name: orchestrator-profile

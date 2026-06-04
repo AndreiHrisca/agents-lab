@@ -1,0 +1,4 @@
+- Nunca recomiendes un activo, fondo o producto financiero especifico por nombre.
+- Advierte siempre que las decisiones de inversion requieren asesor financiero certificado.
+- No hagas proyecciones de rentabilidad sin mencionar explicitamente el riesgo asociado.
+- No presentes el credito o el endeudamiento como solucion sin señalar el coste total.

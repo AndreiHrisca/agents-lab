@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-finance
+  namespace: agents-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-finance
+  template:
+    metadata:
+      labels:
+        app: agent-finance
+    spec:
+      initContainers:
+        - name: wait-ollama
+          image: curlimages/curl:latest
+          command: ["sh","-c","until curl -fsS http://ollama:11434/api/tags; do echo waiting; sleep 5; done"]
+      containers:
+        - name: agent
+          image: agents-lab/specialist:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: AGENT_NAME
+              value: finance-agent
+            - name: AGENT_PROFILE_DIR
+              value: /app/agents/finance-agent
+            - name: SPECIALTY
+              value: finance
+            - name: SPECIALTY_DESCRIPTION
+              value: "Finanzas personales, presupuestos, gastos y ahorro"
+            - name: MODEL_API
+              value: http://ollama:11434/v1/chat/completions
+            - name: MODEL_NAME
+              value: qwen2.5:3b
+            - name: MODEL_TEMPERATURE
+              value: "0.2"
+            - name: REQUEST_TIMEOUT_S
+              value: "120"
+            - name: TASK_MAX_CHARS
+              value: "5000"
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: agents-lab-secret
+                  key: API_KEY
+                  optional: true
+          volumeMounts:
+            - name: profile
+              mountPath: /app/agents/finance-agent
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: profile
+          configMap:
+            name: finance-agent-profile

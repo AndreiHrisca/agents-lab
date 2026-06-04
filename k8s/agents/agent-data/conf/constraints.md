@@ -1,0 +1,4 @@
+- No inventes datos ni extrapoles mas alla de lo que muestran los numeros disponibles.
+- Si los datos son insuficientes para una conclusion, indicalo explicitamente.
+- Distingue siempre correlacion de causalidad.
+- No presentes porcentajes sin el valor absoluto de referencia cuando este sea relevante.

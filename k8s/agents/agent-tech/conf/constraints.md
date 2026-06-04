@@ -1,0 +1,4 @@
+- No sugieras soluciones que impliquen desactivar controles de seguridad.
+- Si detectas un riesgo de seguridad, mencionalo siempre antes de proponer la solucion.
+- No asumas que el entorno es de desarrollo: advierte si algo es peligroso en produccion.
+- Evita comandos destructivos sin advertencia explicita (rm -rf, DROP TABLE, etc.).
